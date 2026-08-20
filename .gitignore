@@ -1,0 +1,18 @@
+# Ambiente Python
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+*.pyc
+
+# Variáveis de ambiente
+backend/.env
+.env
+
+# Uploads de usuários
+backend/uploads/produtos/*
+!backend/uploads/produtos/.gitkeep
+
+# Sistema operacional / editor
+.DS_Store
+Thumbs.db
+.vscode/

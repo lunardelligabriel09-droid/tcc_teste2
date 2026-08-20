@@ -1,0 +1,335 @@
+/* =========================================================
+   MesaFácil — Área Administrativa (notebook / desktop + responsivo)
+   Foco: produtividade.
+   ========================================================= */
+
+.layout-admin {
+  display: flex;
+  min-height: 100vh;
+}
+
+.barra-lateral {
+  width: 230px;
+  background: var(--cor-primaria-escura);
+  color: #f3e9dc;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.marca-admin {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.marca-admin strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.05rem;
+  color: #fff;
+  display: block;
+}
+
+.marca-admin span {
+  font-size: 0.72rem;
+  color: #d8c4ab;
+}
+
+.menu-admin {
+  list-style: none;
+  margin: 0;
+  padding: 10px 0;
+  flex: 1;
+}
+
+.menu-admin a {
+  display: block;
+  padding: 12px 20px;
+  color: #e6d9c8;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-left: 3px solid transparent;
+}
+
+.menu-admin a:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.menu-admin a.ativo {
+  background: rgba(255, 255, 255, 0.1);
+  border-left-color: var(--cor-dourado);
+  color: #fff;
+}
+
+.rodape-lateral {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.rodape-lateral .nome-usuario {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+  color: #f3e9dc;
+}
+
+.area-principal {
+  flex: 1;
+  min-width: 0;
+}
+
+.topo-admin {
+  background: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topo-admin h1 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.btn-abrir-menu {
+  display: none;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-superficie);
+  border-radius: var(--raio-pequeno);
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.conteudo-admin {
+  padding: 24px 28px 48px;
+  max-width: 1200px;
+}
+
+/* ---------------------------------------------------------
+   Cartões de indicadores (dashboard simples)
+   --------------------------------------------------------- */
+.grade-indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.indicador {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 18px 20px;
+  box-shadow: var(--sombra);
+}
+
+.indicador span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+
+.indicador strong {
+  font-size: 1.8rem;
+  color: var(--cor-primaria);
+  font-family: var(--fonte-titulo);
+}
+
+/* ---------------------------------------------------------
+   Barra de ações + tabelas
+   --------------------------------------------------------- */
+.barra-acoes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.barra-acoes input[type="search"] {
+  padding: 10px 14px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  min-width: 220px;
+}
+
+.tabela-scroll {
+  overflow-x: auto;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.tabela-admin {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.tabela-admin th,
+.tabela-admin td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--cor-borda);
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+.tabela-admin th {
+  color: var(--cor-texto-suave);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.tabela-admin img.miniatura {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-fundo-alt);
+}
+
+.tabela-admin .acoes-linha {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.selo-status-ativo {
+  background: var(--cor-sucesso-bg);
+  color: var(--cor-sucesso);
+}
+
+.selo-status-inativo {
+  background: #eee;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------------------------------------------------------
+   Modal de formulário
+   --------------------------------------------------------- */
+.modal-admin {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 36, 34, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+
+.modal-admin-conteudo {
+  background: var(--cor-superficie);
+  border-radius: var(--raio);
+  padding: 26px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: var(--sombra-elevada);
+}
+
+.modal-admin-fechar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  border: none;
+  background: var(--cor-fundo-alt);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.linha-form-dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.acoes-modal {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.preview-imagem {
+  width: 100%;
+  height: 140px;
+  border-radius: var(--raio-pequeno);
+  object-fit: cover;
+  background: var(--cor-fundo-alt);
+  margin-bottom: 10px;
+}
+
+/* ---------------------------------------------------------
+   QR Code das mesas
+   --------------------------------------------------------- */
+.grade-qrcodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.cartao-qrcode {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 16px;
+  text-align: center;
+}
+
+.cartao-qrcode img {
+  width: 100%;
+  max-width: 160px;
+  margin: 0 auto 10px;
+}
+
+/* ---------------------------------------------------------
+   Responsivo
+   --------------------------------------------------------- */
+@media (max-width: 900px) {
+  .barra-lateral {
+    position: fixed;
+    left: -230px;
+    z-index: 50;
+    transition: left 0.2s ease;
+    box-shadow: var(--sombra-elevada);
+  }
+
+  .barra-lateral.aberta {
+    left: 0;
+  }
+
+  .btn-abrir-menu {
+    display: inline-flex;
+  }
+
+  .conteudo-admin {
+    padding: 18px 16px 40px;
+  }
+
+  .topo-admin {
+    padding: 14px 16px;
+  }
+
+  .linha-form-dupla {
+    grid-template-columns: 1fr;
+  }
+}

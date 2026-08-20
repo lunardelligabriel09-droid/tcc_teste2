@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MesaFácil — Cozinha</title>
+  <link rel="stylesheet" href="/app/shared/css/base.css" />
+  <link rel="stylesheet" href="/app/cozinha/css/cozinha.css" />
+</head>
+<body>
+  <!-- Login -->
+  <div id="tela-login" class="tela-login">
+    <div class="cartao-login">
+      <img src="/app/shared/img/logo.svg" alt="" width="48" height="48" />
+      <h1>Cozinha</h1>
+      <p class="somente-leitura-texto">MesaFácil — Trattoria Famiglia Rossi</p>
+      <div id="alerta-login"></div>
+      <form id="form-login">
+        <div class="campo">
+          <label for="input-email">E-mail</label>
+          <input type="email" id="input-email" required autocomplete="username" />
+        </div>
+        <div class="campo">
+          <label for="input-senha">Senha</label>
+          <input type="password" id="input-senha" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primaria btn-bloco">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Painel da cozinha -->
+  <div id="painel-cozinha" class="oculto">
+    <header class="cabecalho-cozinha">
+      <h1>Pedidos da Cozinha</h1>
+      <div class="cabecalho-acoes">
+        <span id="texto-usuario-cozinha" class="somente-leitura-texto"></span>
+        <button id="btn-sair" class="btn btn-texto">Sair</button>
+      </div>
+    </header>
+    <main id="quadro-pedidos" class="quadro-pedidos">
+      <div class="carregando">Carregando pedidos…</div>
+    </main>
+  </div>
+
+  <script src="/app/shared/js/api.js"></script>
+  <script src="/app/cozinha/js/cozinha.js"></script>
+</body>
+</html>
