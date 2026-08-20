@@ -8,29 +8,6 @@ O cliente faz o pedido pelo próprio celular, escaneando o QR Code da mesa.
 O pedido cai automaticamente na cozinha e no caixa. O sistema **não**
 processa pagamentos — apenas controla pedidos, comandas e valores.
 
-## 1. Visão geral do fluxo
-
-```
-Cliente escaneia QR Code da mesa
-        │
-        ▼
-Backend identifica a mesa pelo token do QR Code
-        │
-        ▼
-Cliente informa o nome → comanda é criada/recuperada
-        │
-        ▼
-Cliente monta o pedido no cardápio → POST /api/pedidos
-        │
-        ▼
-Pedido aparece na Cozinha (RECEBIDO → EM_PREPARO → PRONTO → ENTREGUE)
-        │
-        ▼
-Cliente acompanha o status em tempo quase real (polling)
-        │
-        ▼
-Caixa consulta a comanda, imprime o resumo e fecha a comanda
-```
 
 ## 2. Tecnologias
 
